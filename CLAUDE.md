@@ -43,6 +43,7 @@ Notion 데이터베이스를 생성하고 config.yaml에 DB ID를 저장합니�
 - Python 3.11+
 - 의존성: `pip install -r requirements.txt`
 - yt-dlp: 자막 다운로드 시 `--no-check-certificates` 플래그 필요 (cloud 환경)
+- yt-dlp는 SessionStart 훅(`.claude/scripts/setup.sh`)으로 원격 환경에서 자동 설치됨
 
 ## 주의사항
 
