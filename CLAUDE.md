@@ -18,6 +18,8 @@
 - `src/filter_videos.py` — 제목 키워드로 관심 콘텐츠 필터링
 - `src/get_transcript.py` — yt-dlp로 한국어 자막 추출
 - `src/models.py` — VideoInfo 데이터 모델
+- `.claude/skills/check-new-videos/SKILL.md` — 새 영상 확인 + 요약 스킬
+- `.claude/skills/setup-notion-db/SKILL.md` — Notion DB 초기 설정 스킬
 
 ## 스킬 사용법
 
