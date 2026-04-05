@@ -22,7 +22,8 @@ channels:
         label: "증시각도기"
 
 slack:
-  channel: "#stock-summary"
+  channel_id: "C0AQSKP9G91"
+  channel_name: "#cc-mmk-youtube-report-v2"
 
 notion:
   database_id: "d79fcaa4768a476f9672a83fccdbbcb8"
