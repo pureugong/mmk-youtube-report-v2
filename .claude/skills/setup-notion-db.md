@@ -29,8 +29,10 @@ Notion MCP 도구를 사용하여 아래 스키마로 데이터베이스를 생�
 | Content Label | select | 콘텐츠명 — 옵션: 빈난새의 개장전요것만, 김현석의 월스트리트나우, 당잠사, 증시각도기 |
 | Published | date | 영상 게시일 |
 | URL | url | YouTube 영상 링크 |
-| Summary | rich_text | AI 요약 내용 |
+| Status | select | 처리 상태 — 옵션: 완료, 실패, 스킵 |
 | Processed At | date | 처리 시각 |
+
+**참고**: 요약 내용은 페이지 본문(body)에 작성합니다 (rich_text 속성은 2000자 제한).
 
 ### 3단계: config.yaml 업데이트
 

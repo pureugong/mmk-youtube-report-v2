@@ -77,8 +77,11 @@ Notion MCP 도구를 사용하여 아래 속성으로 페이지를 생성합니�
 - **Content Label**: 콘텐츠 라벨 (select)
 - **Published**: 영상 게시일 (date)
 - **URL**: YouTube 영상 링크 (url)
-- **Summary**: AI 요약 내용 (rich_text)
+- **Status**: 처리 상태 (select: 완료/실패/스킵)
 - **Processed At**: 현재 시각 (date)
+
+**요약 내용은 페이지 본문(body)에 작성합니다** (rich_text 속성은 2000자 제한이 있으므로).
+자막을 가져올 수 없는 경우 Status를 "스킵"으로 설정합니다.
 
 ### 완료 후
 
