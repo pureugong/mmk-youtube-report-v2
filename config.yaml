@@ -1,0 +1,29 @@
+channels:
+  - name: "한경글로벌마켓"
+    channel_id: "UCWskYkV4c4S9D__rsfOl2JA"
+    content_filters:
+      - keyword: "개장전요것만"
+        label: "빈난새의 개장전요것만"
+      - keyword: "월스트리트나우"
+        label: "김현석의 월스트리트나우"
+
+  - name: "한국경제TV"
+    channel_id: "UCF8AeLlUbEpKju6v1H6p8Eg"
+    content_filters:
+      - keyword: "당잠사"
+        label: "당잠사"
+
+  - name: "증시각도기TV"
+    channel_id: "UCdOjVxkj5JA0iDu3_xcsTyQ"
+    content_filters:
+      - keyword: "증시각도기"
+        label: "증시각도기"
+      - keyword: "곽상준"
+        label: "증시각도기"
+
+slack:
+  channel: "#stock-summary"
+
+notion:
+  database_id: ""
+  parent_page_id: ""

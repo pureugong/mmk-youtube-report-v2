@@ -1,0 +1,48 @@
+import json
+import sys
+
+import yaml
+
+from src.fetch_videos import fetch_all_channels, load_config
+from src.models import VideoInfo
+
+
+def filter_videos(videos: list[VideoInfo], config_path: str = "config.yaml") -> list[VideoInfo]:
+    """Filter videos by content keywords defined in config."""
+    config = load_config(config_path)
+
+    channel_filters = {}
+    for channel in config.get("channels", []):
+        channel_filters[channel["name"]] = channel.get("content_filters", [])
+
+    matched = []
+    for video in videos:
+        filters = channel_filters.get(video.channel_name, [])
+        for f in filters:
+            if f["keyword"].lower() in video.title.lower():
+                video.content_label = f["label"]
+                matched.append(video)
+                break
+    return matched
+
+
+def fetch_and_filter(config_path: str = "config.yaml") -> list[VideoInfo]:
+    """Fetch videos from all channels and filter by content keywords."""
+    videos = fetch_all_channels(config_path)
+    return filter_videos(videos, config_path)
+
+
+if __name__ == "__main__":
+    filtered = fetch_and_filter()
+    result = [
+        {
+            "video_id": v.video_id,
+            "title": v.title,
+            "channel": v.channel_name,
+            "label": v.content_label,
+            "published": v.published,
+            "url": v.url,
+        }
+        for v in filtered
+    ]
+    print(json.dumps(result, ensure_ascii=False, indent=2))
