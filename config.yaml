@@ -25,5 +25,5 @@ slack:
   channel: "#stock-summary"
 
 notion:
-  database_id: ""
-  parent_page_id: ""
+  database_id: "d79fcaa4768a476f9672a83fccdbbcb8"
+  parent_page_id: "2dc911765dbc8095bddce393c5bcf650"
