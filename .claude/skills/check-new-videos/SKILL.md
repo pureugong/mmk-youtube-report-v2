@@ -61,8 +61,11 @@ python -m src.get_transcript <video_id>
 • 시사점 2
 
 🔗 영상: <youtube_url>
-⏰ 게시: <published_date>
+⏰ 게시: <published_date_KST>
 ```
+
+`published` 값은 UTC(+00:00)로 제공되므로, 표시할 때 KST(+9시간)로 변환합니다.
+예: `2026-04-05T21:32:40+00:00` → `2026-04-06 06:32 (KST)`
 
 ### 5단계: Slack 알림
 
