@@ -12,14 +12,20 @@ def filter_videos(videos: list[VideoInfo], config_path: str = "config.yaml") -> 
     config = load_config(config_path)
 
     channel_filters = {}
+    channel_excludes = {}
     for channel in config.get("channels", []):
         channel_filters[channel["name"]] = channel.get("content_filters", [])
+        channel_excludes[channel["name"]] = [kw.lower() for kw in channel.get("exclude_keywords", [])]
 
     matched = []
     for video in videos:
+        title_lower = video.title.lower()
+        excludes = channel_excludes.get(video.channel_name, [])
+        if any(ex in title_lower for ex in excludes):
+            continue
         filters = channel_filters.get(video.channel_name, [])
         for f in filters:
-            if f["keyword"].lower() in video.title.lower():
+            if f["keyword"].lower() in title_lower:
                 video.content_label = f["label"]
                 matched.append(video)
                 break

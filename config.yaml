@@ -15,10 +15,19 @@ channels:
 
   - name: "증시각도기TV"
     channel_id: "UCdOjVxkj5JA0iDu3_xcsTyQ"
+    exclude_keywords:
+      - "LIVE"
+      - "복습용"
     content_filters:
       - keyword: "증시각도기"
         label: "증시각도기"
       - keyword: "곽상준"
+        label: "증시각도기"
+      - keyword: "한국장전"
+        label: "증시각도기"
+      - keyword: "한국시황"
+        label: "증시각도기"
+      - keyword: "미국시황"
         label: "증시각도기"
 
 slack:
