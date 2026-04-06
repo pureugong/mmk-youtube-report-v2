@@ -38,6 +38,8 @@ def get_transcript(video_id: str) -> str | None:
         cmd = [
             "yt-dlp",
             "--no-check-certificates",
+            "--js-runtimes", "node",
+            "--remote-components", "ejs:github",
             "--write-auto-sub",
             "--sub-lang", "ko",
             "--skip-download",
