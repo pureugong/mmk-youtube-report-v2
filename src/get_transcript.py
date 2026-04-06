@@ -40,6 +40,7 @@ def get_transcript(video_id: str) -> str | None:
             "--no-check-certificates",
             "--js-runtimes", "node",
             "--remote-components", "ejs:github",
+            "--write-sub",
             "--write-auto-sub",
             "--sub-lang", "ko",
             "--skip-download",
@@ -49,7 +50,7 @@ def get_transcript(video_id: str) -> str | None:
         ]
 
         try:
-            subprocess.run(cmd, capture_output=True, text=True, timeout=60)
+            subprocess.run(cmd, capture_output=True, text=True, timeout=90)
         except subprocess.TimeoutExpired:
             print(f"[WARN] Timeout fetching transcript for {video_id}", file=sys.stderr)
             return None
@@ -67,11 +68,15 @@ def get_transcript(video_id: str) -> str | None:
 
 if __name__ == "__main__":
     if len(sys.argv) < 2:
-        print("Usage: python -m src.get_transcript <video_id>")
+        print("Usage: python -m src.get_transcript <video_id> [--full]")
         sys.exit(1)
     video_id = sys.argv[1]
+    full_mode = "--full" in sys.argv
     text = get_transcript(video_id)
     if text:
-        print(json.dumps({"video_id": video_id, "transcript_length": len(text), "preview": text[:500]}, ensure_ascii=False, indent=2))
+        if full_mode:
+            print(text)
+        else:
+            print(json.dumps({"video_id": video_id, "transcript_length": len(text), "preview": text[:500]}, ensure_ascii=False, indent=2))
     else:
         print(json.dumps({"video_id": video_id, "transcript": None}, ensure_ascii=False))
