@@ -1,5 +1,7 @@
 import json
+import ssl
 import sys
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -25,9 +27,20 @@ def fetch_recent_videos(channel_id: str, channel_name: str) -> list[VideoInfo]:
     """Fetch recent videos from a YouTube channel via RSS feed."""
     url = RSS_URL.format(channel_id=channel_id)
 
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        xml_data = resp.read()
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+
+    for attempt in range(3):
+        req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+        try:
+            with urllib.request.urlopen(req, timeout=20, context=ctx) as resp:
+                xml_data = resp.read()
+            break
+        except Exception:
+            if attempt == 2:
+                raise
+            time.sleep(3)
 
     root = ET.fromstring(xml_data)
 
@@ -62,8 +75,11 @@ def fetch_all_channels(config_path: str = "config.yaml") -> list[VideoInfo]:
     config = load_config(config_path)
     all_videos = []
     for channel in config.get("channels", []):
-        videos = fetch_recent_videos(channel["channel_id"], channel["name"])
-        all_videos.extend(videos)
+        try:
+            videos = fetch_recent_videos(channel["channel_id"], channel["name"])
+            all_videos.extend(videos)
+        except Exception as e:
+            print(f"[WARN] {channel['name']} RSS 피드 실패: {e}", file=sys.stderr)
     return all_videos
 
 
