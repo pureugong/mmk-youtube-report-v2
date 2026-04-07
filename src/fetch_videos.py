@@ -1,4 +1,5 @@
 import json
+import ssl
 import sys
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -26,7 +27,10 @@ def fetch_recent_videos(channel_id: str, channel_name: str) -> list[VideoInfo]:
     url = RSS_URL.format(channel_id=channel_id)
 
     req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=15) as resp:
+    ctx = ssl.create_default_context()
+    ctx.check_hostname = False
+    ctx.verify_mode = ssl.CERT_NONE
+    with urllib.request.urlopen(req, timeout=15, context=ctx) as resp:
         xml_data = resp.read()
 
     root = ET.fromstring(xml_data)
