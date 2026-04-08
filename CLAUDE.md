@@ -46,6 +46,12 @@ Notion 데이터베이스를 생성하고 config.yaml에 DB ID를 저장합니�
 - mmk CLI는 SessionStart 훅(`.claude/scripts/setup.sh`)으로 원격 환경에서 자동 설치됨
 - 환경변수 필요: `MMK_SERVER`, `MMK_TOKEN`
 
+## mmk CLI 사용 범위
+
+- mmk CLI는 **YouTube 자막 추출 전용**으로만 사용 (`python -m src.get_transcript <video_id>`)
+- Notion 연동은 Notion MCP 도구를 사용 (mmk notion 명령어 사용 금지)
+- Slack 연동은 Slack MCP 도구를 사용
+
 ## 주의사항
 
 - YouTube RSS 피드는 채널당 최근 15개 영상만 제공
