@@ -31,7 +31,7 @@ Notion MCP 도구를 사용하여 기존 DB에서 각 영상의 처리 상태를
 
 ### 3단계: 자막 추출
 
-미처리된 각 영상에 대해 자막을 가져옵니다:
+미처리된 각 영상에 대해 자막을 가져옵니다 (mmk CLI 사용):
 
 ```bash
 python -m src.get_transcript <video_id>
