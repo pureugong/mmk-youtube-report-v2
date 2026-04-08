@@ -6,9 +6,9 @@ if [ "$CLAUDE_CODE_REMOTE" != "true" ]; then
   exit 0
 fi
 
-# Install yt-dlp for YouTube transcript downloads
-if ! command -v yt-dlp &>/dev/null; then
-  pip install yt-dlp --break-system-packages --quiet 2>/dev/null
+# Install mmk CLI for YouTube transcript extraction
+if ! command -v mmk &>/dev/null; then
+  npm install -g @magic-meal-kits/cli 2>/dev/null
 fi
 
 exit 0
