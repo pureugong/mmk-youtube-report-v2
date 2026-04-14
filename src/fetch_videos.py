@@ -1,5 +1,7 @@
 import json
 import sys
+import time
+import urllib.error
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -25,9 +27,30 @@ def fetch_recent_videos(channel_id: str, channel_name: str) -> list[VideoInfo]:
     """Fetch recent videos from a YouTube channel via RSS feed."""
     url = RSS_URL.format(channel_id=channel_id)
 
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        xml_data = resp.read()
+    req = urllib.request.Request(
+        url,
+        headers={
+            "User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+            "AppleWebKit/537.36 (KHTML, like Gecko) "
+            "Chrome/120.0.0.0 Safari/537.36",
+            "Accept": "application/atom+xml,application/xml,text/xml,*/*",
+            "Accept-Language": "en-US,en;q=0.9",
+        },
+    )
+    last_err: Exception | None = None
+    for attempt in range(4):
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                xml_data = resp.read()
+            break
+        except urllib.error.HTTPError as e:
+            last_err = e
+            if e.code in (429, 500, 502, 503, 504) and attempt < 3:
+                time.sleep(2 ** attempt)
+                continue
+            raise
+    else:
+        raise last_err  # type: ignore[misc]
 
     root = ET.fromstring(xml_data)
 
