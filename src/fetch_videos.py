@@ -1,5 +1,6 @@
 import json
 import sys
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -21,13 +22,24 @@ def load_config(config_path: str = "config.yaml") -> dict:
         return yaml.safe_load(f)
 
 
-def fetch_recent_videos(channel_id: str, channel_name: str) -> list[VideoInfo]:
+def fetch_recent_videos(channel_id: str, channel_name: str, max_retries: int = 5) -> list[VideoInfo]:
     """Fetch recent videos from a YouTube channel via RSS feed."""
     url = RSS_URL.format(channel_id=channel_id)
 
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        xml_data = resp.read()
+    for attempt in range(max_retries):
+        req = urllib.request.Request(url, headers={
+            "User-Agent": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+            "Accept": "application/atom+xml, application/xml, text/xml, */*",
+        })
+        try:
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                xml_data = resp.read()
+            break
+        except (urllib.error.HTTPError, urllib.error.URLError) as e:
+            if attempt < max_retries - 1:
+                time.sleep(2 * (attempt + 1))
+                continue
+            raise
 
     root = ET.fromstring(xml_data)
 
@@ -62,8 +74,11 @@ def fetch_all_channels(config_path: str = "config.yaml") -> list[VideoInfo]:
     config = load_config(config_path)
     all_videos = []
     for channel in config.get("channels", []):
-        videos = fetch_recent_videos(channel["channel_id"], channel["name"])
-        all_videos.extend(videos)
+        try:
+            videos = fetch_recent_videos(channel["channel_id"], channel["name"])
+            all_videos.extend(videos)
+        except Exception as e:
+            print(f"[WARN] {channel['name']} RSS 피드 실패: {e}", file=sys.stderr)
     return all_videos
 
 
