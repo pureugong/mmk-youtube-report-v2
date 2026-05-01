@@ -1,5 +1,6 @@
 import json
 import sys
+import time
 import urllib.request
 import xml.etree.ElementTree as ET
 
@@ -25,7 +26,7 @@ def fetch_recent_videos(channel_id: str, channel_name: str) -> list[VideoInfo]:
     """Fetch recent videos from a YouTube channel via RSS feed."""
     url = RSS_URL.format(channel_id=channel_id)
 
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/120.0.0.0 Safari/537.36"})
     with urllib.request.urlopen(req, timeout=15) as resp:
         xml_data = resp.read()
 
@@ -62,8 +63,17 @@ def fetch_all_channels(config_path: str = "config.yaml") -> list[VideoInfo]:
     config = load_config(config_path)
     all_videos = []
     for channel in config.get("channels", []):
-        videos = fetch_recent_videos(channel["channel_id"], channel["name"])
-        all_videos.extend(videos)
+        for attempt in range(3):
+            try:
+                videos = fetch_recent_videos(channel["channel_id"], channel["name"])
+                all_videos.extend(videos)
+                break
+            except urllib.error.HTTPError as e:
+                if attempt < 2:
+                    print(f"[WARN] {channel['name']} RSS fetch failed (attempt {attempt+1}/3, HTTP {e.code}), retrying in 3s...", file=sys.stderr)
+                    time.sleep(3)
+                else:
+                    print(f"[WARN] {channel['name']} RSS fetch failed after 3 attempts (HTTP {e.code}), skipping", file=sys.stderr)
     return all_videos
 
 
