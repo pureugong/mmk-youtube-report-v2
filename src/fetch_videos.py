@@ -62,8 +62,11 @@ def fetch_all_channels(config_path: str = "config.yaml") -> list[VideoInfo]:
     config = load_config(config_path)
     all_videos = []
     for channel in config.get("channels", []):
-        videos = fetch_recent_videos(channel["channel_id"], channel["name"])
-        all_videos.extend(videos)
+        try:
+            videos = fetch_recent_videos(channel["channel_id"], channel["name"])
+            all_videos.extend(videos)
+        except Exception as e:
+            print(f"[WARN] {channel['name']} RSS 피드 실패: {e}", file=sys.stderr)
     return all_videos
 
 
