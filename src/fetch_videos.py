@@ -21,13 +21,27 @@ def load_config(config_path: str = "config.yaml") -> dict:
         return yaml.safe_load(f)
 
 
-def fetch_recent_videos(channel_id: str, channel_name: str) -> list[VideoInfo]:
+def fetch_recent_videos(channel_id: str, channel_name: str, max_retries: int = 3) -> list[VideoInfo]:
     """Fetch recent videos from a YouTube channel via RSS feed."""
+    import time
+
     url = RSS_URL.format(channel_id=channel_id)
 
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=15) as resp:
-        xml_data = resp.read()
+    xml_data = None
+    for attempt in range(max_retries):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                xml_data = resp.read()
+            break
+        except urllib.error.HTTPError as e:
+            if e.code == 503 and attempt < max_retries - 1:
+                time.sleep(2 ** attempt)
+                continue
+            raise
+
+    if xml_data is None:
+        return []
 
     root = ET.fromstring(xml_data)
 
