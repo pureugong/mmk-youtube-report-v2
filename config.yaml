@@ -6,6 +6,7 @@ channels:
         label: "빈난새의 개장전요것만"
       - keyword: "월스트리트나우"
         label: "김현석의 월스트리트나우"
+        paid: true
 
   - name: "한국경제TV"
     channel_id: "UCF8AeLlUbEpKju6v1H6p8Eg"

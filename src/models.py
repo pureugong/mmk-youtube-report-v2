@@ -10,3 +10,4 @@ class VideoInfo:
     published: str
     url: str
     transcript: str | None = None
+    paid: bool = False
