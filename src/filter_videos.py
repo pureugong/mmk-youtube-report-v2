@@ -27,6 +27,7 @@ def filter_videos(videos: list[VideoInfo], config_path: str = "config.yaml") -> 
         for f in filters:
             if f["keyword"].lower() in title_lower:
                 video.content_label = f["label"]
+                video.paid = bool(f.get("paid", False))
                 matched.append(video)
                 break
     return matched
@@ -48,6 +49,7 @@ if __name__ == "__main__":
             "label": v.content_label,
             "published": v.published,
             "url": v.url,
+            "paid": v.paid,
         }
         for v in filtered
     ]
